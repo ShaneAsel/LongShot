@@ -1,0 +1,16 @@
+
+.env*
+.dev.vars*
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+.DS_Store
+.openai/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.build/
+.swiftpm/

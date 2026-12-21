@@ -1,0 +1,33 @@
+name: LongShot
+options:
+  bundleIdPrefix: org.longshot
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: "2.0.0"
+targets:
+  LongShot:
+    type: application
+    platform: macOS
+    sources:
+      - LongShot
+    dependencies:
+      - package: KeyboardShortcuts
+    info:
+      path: LongShot/Info.plist
+      properties:
+        CFBundleDisplayName: LongShot
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSUIElement: true
+        NSAppleEventsUsageDescription: LongShot scrolls your browser tab to capture a full-page screenshot.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.longshot.LongShot
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: "NO"
+        GENERATE_INFOPLIST_FILE: "NO"
