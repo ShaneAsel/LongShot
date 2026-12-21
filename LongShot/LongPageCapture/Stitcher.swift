@@ -11,11 +11,13 @@ enum Stitcher {
     }
 
     enum StitchError: LocalizedError {
-        case noFrames, contextFailed, writeFailed
+        case noFrames, inconsistentFrames, contextFailed, writeFailed
 
         var errorDescription: String? {
             switch self {
             case .noFrames: return "No frames were captured."
+            case .inconsistentFrames:
+                return "The captured frames don't line up. Keep the window size and zoom fixed and try again."
             case .contextFailed: return "Could not compose the stitched image."
             case .writeFailed: return "Could not write the stitched PNG."
             }
@@ -27,7 +29,16 @@ enum Stitcher {
             throw StitchError.noFrames
         }
         let width = first.image.width
-        let totalHeight = last.yPx + last.image.height
+        let height = first.image.height
+        guard first.yPx == 0 else { throw StitchError.inconsistentFrames }
+        // The last scroll can overlap the preceding frame, but no rows may be missing.
+        for (previous, next) in zip(frames, frames.dropFirst()) {
+            guard next.image.width == width, next.image.height == height,
+                  next.yPx > previous.yPx, next.yPx - previous.yPx <= height else {
+                throw StitchError.inconsistentFrames
+            }
+        }
+        let totalHeight = last.yPx + height
         guard let context = CGContext(
             data: nil,
             width: width,
